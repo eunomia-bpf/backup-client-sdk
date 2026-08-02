@@ -1,0 +1,57 @@
+[package]
+name = "akeep-backup-client-sdk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Typed Rust SDK for the Akeep Backup Client control plane and direct encrypted-object transfer"
+repository = "https://github.com/agent-sight/backup-client-sdk"
+readme = "README.md"
+keywords = ["backup", "cloudflare-r2", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+include = [
+  "src/**",
+  "contract/**",
+  "examples/**",
+  "README.md",
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+]
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+httpdate = "1"
+md-5 = "0.10"
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["io", "rt"] }
+url = "2.5"
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"
+
+[dev-dependencies]
+axum = "0.8"
+chacha20poly1305 = "0.10"
+rand = "0.9"
+tar = "0.4"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+
+[features]
+default = ["rustls-tls"]
+rustls-tls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
